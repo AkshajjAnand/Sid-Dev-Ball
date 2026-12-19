@@ -28,13 +28,14 @@
         <h1>Checkout</h1>
         <h2>Details</h2>
 
-        <form class="checkout-form">
-          <input type="text" placeholder="Full Name" required>
-          <input type="email" placeholder="Email Address" required>
-          <input type="tel" placeholder="Phone Number" required>
-          <input type="text" placeholder="Shipping Address" required>
-          <input type="text" placeholder="Pincode" required>
-          <input type="text" placeholder="Payment Method" required>
+        <form class="checkout-form" id="checkoutForm">
+          <input type="text" name="fullName" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email Address" required>
+          <input type="tel" name="phone" placeholder="Phone Number" required>
+          <input type="text" name="shippingAddress" placeholder="Shipping Address" required>
+          <input type="text" name="pincode" placeholder="Pincode" required>
+          <input type="text" name="paymentMethod" placeholder="Payment Method" required>
+          <button type="submit" class="btn btn-nav">Save Details</button>
         </form>
 
         <div class="qr_box">
@@ -53,6 +54,19 @@
       </div>
     </main>
   </div>
+  <script src="state.js"></script>
+  <script>
+    const checkoutForm = document.getElementById('checkoutForm');
 
+    checkoutForm.addEventListener('input', (event) => {
+      const { name, value } = event.target;
+      updateCheckoutState(name, value);
+    });
+
+    checkoutForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      console.log('Stored checkoutState:',getCheckoutState());
+    });
+  </script>
 </body>
 </html>

@@ -179,3 +179,9 @@ button {
   line-height: 1.45;
   color: var(--text-black);
 }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

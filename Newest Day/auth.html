@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Sonic Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+  <div class="container">
+    <header class="navbar">
+      <a href="index.html" class="logo">Sonic Labs</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="learnmore.html">Products</a>
+        <a href="#">About</a>
+        <a href="#">Support</a>
+      </nav>
+      <a href="learnmore.html" class="btn btn-nav">Shop Now</a>
+    </header>
+
+    <main class="auth-section">
+      <div class="auth-card">
+        <h1>Sign In</h1>
+        <p class="auth-subtitle">Enter your credentials or create an account.</p>
+
+        <form class="auth-form" id="authForm">
+          <input type="text" id="username" name="username" placeholder="Username" required>
+          <input type="password" id="password" name="password" placeholder="Password" required>
+          <button type="submit" class="btn auth-btn" id="signInBtn">Sign In</button>
+          <button type="button" class="btn auth-btn btn-outline" id="signUpBtn">Sign Up</button>
+        </form>
+
+        <p id="statusMsg" class="status-msg"></p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const authForm = document.getElementById('authForm');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function showStatus(text, isError = false) {
+      statusMsg.textContent = text;
+      statusMsg.className = 'status-msg ' + (isError ? 'error' : 'success');
+    }
+
+    async function sendAuthRequest(endpoint) {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!username || !password) {
+        showStatus('Please enter both username and password.', true);
+        return;
+      }
+
+      try {
+        const res = await fetch(`http://localhost:3000${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showStatus(data.error || 'Something went wrong.', true);
+        } else {
+          showStatus(data.message);
+        }
+      } catch (err) {
+        showStatus('Could not reach local server. Is server.js running?', true);
+      }
+    }
+
+    // Sign In
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendAuthRequest('/signin');
+    });
+
+    // Sign Up
+    signUpBtn.addEventListener('click', () => {
+      sendAuthRequest('/signup');
+    });
+  </script>
+</body>
+</html>
